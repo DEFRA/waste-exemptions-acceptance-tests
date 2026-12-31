@@ -12,7 +12,7 @@ Background: Sign in and create a multiple site registration
   Scenario: Multiple site registration can have individual sites deregistered
      When I "cease" a site
      Then the site is no longer active
-      And each exemption on the site has been "ceased"
+      And each exemption on the site is "ceased"
       But the registration remains active
 
  Scenario: Multiple site registration can have individual exemptions deregistered

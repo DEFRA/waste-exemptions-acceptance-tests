@@ -10,6 +10,7 @@ class ExemptionsPage < BasePage
   elements(:ceased_tags, ".status-tag-ceased")
   elements(:revoked_tags, ".status-tag-revoked")
   elements(:deregister_ex_links, ".deregister-exemption-button")
+  elements(:restore_ex_links, "[href*='/restore/']")
   elements(:deregistration_details, "[href*='/deregistrations']")
 
   sections :exemption_details, ".govuk-table__body .govuk-table__row" do

@@ -12,8 +12,12 @@ def check_for_accessibility
   step("the page should be axe clean according to: wcag21a, wcag21aa")
 end
 
-def remove_new_lines_from_text(address)
+def remove_new_lines_from_address(address)
   address.split(/\n+/).join(", ")
+end
+
+def remove_new_lines_from_text(text)
+  text.split(/\n+/).join(" ")
 end
 
 def company?
