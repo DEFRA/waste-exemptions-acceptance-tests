@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-When("I deregister individual exemptions") do
+When(/^I deregister (\d+) (?:exemption|exemptions)$/) do |count|
   @world.bo.registration_details_page.sites.click
   @world.bo.sites_page.sites.first.exemptions_link.click
   # Count the number of deregister links and active, ceased and revoked items
@@ -14,8 +14,8 @@ When("I deregister individual exemptions") do
   @no_ceased = 0
 
   # Deregister 2 exemptions, choosing randomly between revoking or ceasing.
-
-  2.times do
+  @count = count.to_i
+  @count.times do
     @world.bo.exemptions_page.wait_until_deregister_ex_links_visible
     # Click the first 'deregister exemption' link. There should be at least 3 from the background:
     @world.bo.exemptions_page.deregister_ex_links.first.click
@@ -43,7 +43,7 @@ end
 
 Then("the exemptions are no longer active") do
   # Compare the number of items on screen to before to check that the statuses are correct.
-  expect(@world.bo.exemptions_page.deregister_ex_links.count).to eq(@no_of_dereg_links - 2)
+  expect(@world.bo.exemptions_page.deregister_ex_links.count).to eq(@no_of_dereg_links - @count)
   expect(@world.bo.exemptions_page.active_tags.count).to eq(@no_of_active_tags - @no_revoked - @no_ceased)
   expect(@world.bo.exemptions_page.revoked_tags.count).to eq(@no_of_revoked_tags + @no_revoked)
   expect(@world.bo.exemptions_page.ceased_tags.count).to eq(@no_of_ceased_tags + @no_ceased)
@@ -92,8 +92,8 @@ When("I {string} an exemption") do |deregistration_type|
   find_link("View details").click
   @world.bo.registration_details_page.sites.click
   @world.bo.sites_page.sites.first.exemptions_link.click
-
   @exemption = @world.bo.exemptions_page.exemption_details.first.exemption.text
+  @exemption_number = @exemption[0, 3].strip
 
   @world.bo.exemptions_page.deregister_ex_links.first.click
   @deregistration_type = deregistration_type
@@ -196,7 +196,7 @@ Then("the registration remains active") do
   expect(@world.bo.dashboard_page.results.first.text).to have_text("active")
 end
 
-Then("each exemption on the site has been {string}") do |status|
+Then("each exemption on the site is {string}") do |status|
   @world.bo.sites_page.sites.first.exemptions_link.click
   @world.bo.exemptions_page.exemption_details.each do |exemption|
     expect(exemption.exemption_status.text).to eq(status)

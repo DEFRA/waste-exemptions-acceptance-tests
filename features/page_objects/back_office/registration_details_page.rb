@@ -11,6 +11,7 @@ class RegistrationDetailsPage < BasePage
   element(:deregister_reg_link, ".action-panel [action*='deregister'] button")
   elements(:deregister_ex_links, ".deregister-exemption-button")
   element(:deregister_invite_action, "[action^='/send-edit-invite'] button")
+  element(:restore_registration, "[action*='/restore/']")
   elements(:deregistration_details, "[action^='/deregistrations'] button")
   element(:payment_details, "[action*='/payment_details'] button")
   element(:refresh_company_details, "[action^='/companies-house-details'] button")
@@ -22,6 +23,7 @@ class RegistrationDetailsPage < BasePage
   element(:resend_confirmation_letter, "[action*='resend-confirmation-letter'] button")
   element(:resend_confirmation_email, "[action*='resend-confirmation-email'] button")
   element(:communication_history, "[action*='/communication_logs'] button")
+  element(:status, "#registration_status")
 
   sections :exemption_details, "table tbody tr" do
     element(:exemption, "td:nth-child(1)")

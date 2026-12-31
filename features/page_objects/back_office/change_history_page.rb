@@ -10,7 +10,8 @@ class ChangeHistoryPage < BasePage
     element(:date, "td:nth-child(1)")
     element(:updated_detail, "td:nth-child(2)")
     element(:changed_from, "td:nth-child(3)")
-    element(:change_reason, "td:nth-child(4)")
+    element(:site, "td:nth-child(4)")
+    element(:change_reason, "td:nth-child(5)")
     element(:changed_by, "td:nth-child(5)")
   end
 

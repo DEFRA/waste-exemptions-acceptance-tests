@@ -10,7 +10,7 @@ Feature: Back office user deregisters exemptions
       And I view the registration details
    
   Scenario: [RUBY-63] Deregister individual exemptions
-     When I deregister individual exemptions
+     When I deregister 2 exemptions
      Then the exemptions are no longer active
       But the registration remains active
 

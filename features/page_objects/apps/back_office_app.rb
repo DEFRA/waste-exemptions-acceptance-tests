@@ -111,6 +111,10 @@ class BackOfficeApp
     @last_page = RecordReversalPage.new
   end
 
+  def restore_page
+    @last_page = RestorePage.new
+  end
+
   def sites_page
     @last_page = SitesPage.new
   end

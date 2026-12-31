@@ -74,6 +74,11 @@ Then("I can see the new details on the registration details page") do
   expect(expected_text).to have_text(@updated_detail)
 end
 
+Then("I can see the updated address on the registration details page") do
+  expected_text = remove_new_lines_from_address(@world.bo.registration_details_page.text)
+  expect(expected_text).to have_text(@updated_detail)
+end
+
 Then("I can see the updated location in the registration's sites list") do
   @world.bo.registration_details_page.sites.click
   expected_text = remove_new_lines_from_text(@world.bo.sites_page.sites.first.location.text)

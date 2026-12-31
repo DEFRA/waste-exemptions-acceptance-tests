@@ -184,7 +184,7 @@ Then("I can see the site address has been updated") do
 end
 
 Then("I can see the site address on the check your answers page") do
-  expect(remove_new_lines_from_text(@world.journey.check_details_page.site_address.text)).to eq(@new_address)
+  expect(remove_new_lines_from_address(@world.journey.check_details_page.site_address.text)).to eq(@new_address)
 end
 
 Then("I can see the site location has been updated") do
